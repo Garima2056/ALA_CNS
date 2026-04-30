@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+  <title>Digital Signature Lab - ALA 1</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body class="ala-page alt-ala1">
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="top-card">
+    <h2>Digital Signature Demonstration</h2>
+    <p class="mini-tag">CNS ALA - 1</p>
+    <p class="desc">
+      This module demonstrates how a sender signs a message and how a receiver verifies it using public key cryptography.
+    </p>
+  </div>
+
+  <!-- FORMS -->
+  <div class="dual-box">
+
+    <!-- SIGN -->
+    <form method="POST" class="panel">
+      <input type="hidden" name="action" value="sign" />
+
+      <h3>Sender Module</h3>
+
+      <label>Message</label>
+      <textarea name="message" required placeholder="Enter message...">
+{{ request.form.get('message','') }}</textarea>
+
+      <button type="submit">Generate Signature</button>
+    </form>
+
+    <!-- VERIFY -->
+    <form method="POST" class="panel">
+      <input type="hidden" name="action" value="verify" />
+
+      <h3>Receiver Module</h3>
+
+      <label>Received Message</label>
+      <textarea name="verify_message" required>
+{{ request.form.get('verify_message','') }}</textarea>
+
+      <label>Signature</label>
+      <input type="text" name="verify_signature"
+      value="{{ request.form.get('verify_signature','') }}" />
+
+      <label>Public Key (e)</label>
+      <input type="text" name="verify_public_e"
+      value="{{ request.form.get('verify_public_e','') }}" />
+
+      <label>Public Key (n)</label>
+      <input type="text" name="verify_public_n"
+      value="{{ request.form.get('verify_public_n','') }}" />
+
+      <button type="submit">Verify Signature</button>
+    </form>
+
+  </div>
+
+  <!-- SIGN RESULT -->
+  {% if sign_result %}
+  <div class="output success">
+    <h3>Signature Generated</h3>
+
+    <p><b>Message:</b></p>
+    <pre>{{ sign_result.message }}</pre>
+
+    <p><b>Public Key:</b></p>
+    <pre>{{ sign_result.public_key }}</pre>
+
+    <p><b>Signature:</b></p>
+    <pre>{{ sign_result.signature }}</pre>
+
+    <p><b>Hash:</b></p>
+    <pre>{{ sign_result.signed_hash }}</pre>
+  </div>
+  {% endif %}
+
+  <!-- ERROR -->
+  {% if verify_error %}
+  <div class="output error">
+    <h3>Error</h3>
+    <p>{{ verify_error }}</p>
+  </div>
+  {% endif %}
+
+  <!-- VERIFY RESULT -->
+  {% if verify_result %}
+  <div class="output {{ 'success' if verify_result.verified else 'error' }}">
+    <h3>Verification Result</h3>
+
+    <p>
+      Status:
+      <b>
+        {{ 'Valid Signature' if verify_result.verified else 'Invalid Signature' }}
+      </b>
+    </p>
+
+    <p><b>Expected Hash:</b></p>
+    <pre>{{ verify_result.expected_hash }}</pre>
+
+    <p><b>Recovered Hash:</b></p>
+    <pre>{{ verify_result.recovered_hash }}</pre>
+  </div>
+  {% endif %}
+
+  <!-- NAV -->
+  <div class="nav">
+    <a href="/">← Back to Home</a>
+  </div>
+
+</div>
+
+</body>
+</html>

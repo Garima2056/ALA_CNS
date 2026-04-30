@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <title>SHA Analysis Tool - ALA 2</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body class="ala-page alt-ala2">
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="top-card">
+    <h2>Hash Function Comparison</h2>
+    <p class="mini-tag">Cryptography Lab Activity - 2</p>
+    <p class="desc">
+      This module compares SHA algorithms and demonstrates how a small input change affects the output hash significantly.
+    </p>
+  </div>
+
+  <!-- FORM -->
+  <form method="POST" class="panel single-panel">
+
+    <label>Original Input</label>
+    <textarea name="text" required placeholder="Enter original text...">{{ original_text }}</textarea>
+
+    <label>Modified Input</label>
+    <textarea name="changed_text" placeholder="Slightly modify the text...">{{ changed_text }}</textarea>
+
+    <button type="submit">Compare Hashes</button>
+  </form>
+
+  <!-- RESULT -->
+  {% if result %}
+  <div class="output success">
+
+    <h3>Hash Results</h3>
+
+    <p><b>Original Text:</b></p>
+    <pre>{{ result.original_text }}</pre>
+
+    <p><b>Modified Text:</b></p>
+    <pre>{{ result.changed_text }}</pre>
+
+    <hr>
+
+    <h4>SHA-1</h4>
+    <pre>{{ result.original_hashes.SHA1 }}</pre>
+    <pre>{{ result.changed_hashes.SHA1 }}</pre>
+
+    <h4>SHA-256</h4>
+    <pre>{{ result.original_hashes.SHA256 }}</pre>
+    <pre>{{ result.changed_hashes.SHA256 }}</pre>
+
+    <h4>SHA-512</h4>
+    <pre>{{ result.original_hashes.SHA512 }}</pre>
+    <pre>{{ result.changed_hashes.SHA512 }}</pre>
+
+  </div>
+
+  <!-- AVALANCHE -->
+  <div class="output info">
+
+    <h3>Avalanche Effect Analysis</h3>
+
+    <div class="metric-grid">
+
+      <div class="metric-card">
+        <p><b>SHA-1</b></p>
+        <p>Bits Changed: {{ result.avalanche.SHA1.bit_changed }} / {{ result.avalanche.SHA1.bit_total }}</p>
+        <p>Hex Changed: {{ result.avalanche.SHA1.hex_changed }} / {{ result.avalanche.SHA1.hex_total }}</p>
+      </div>
+
+      <div class="metric-card">
+        <p><b>SHA-256</b></p>
+        <p>Bits Changed: {{ result.avalanche.SHA256.bit_changed }} / {{ result.avalanche.SHA256.bit_total }}</p>
+        <p>Hex Changed: {{ result.avalanche.SHA256.hex_changed }} / {{ result.avalanche.SHA256.hex_total }}</p>
+      </div>
+
+      <div class="metric-card">
+        <p><b>SHA-512</b></p>
+        <p>Bits Changed: {{ result.avalanche.SHA512.bit_changed }} / {{ result.avalanche.SHA512.bit_total }}</p>
+        <p>Hex Changed: {{ result.avalanche.SHA512.hex_changed }} / {{ result.avalanche.SHA512.hex_total }}</p>
+      </div>
+
+    </div>
+
+    <p class="note">
+      Even a tiny modification in input produces a completely different hash output, proving strong avalanche behavior.
+    </p>
+
+  </div>
+  {% endif %}
+
+  <!-- NAV -->
+  <div class="nav">
+    <a href="/">← Back to Home</a>
+  </div>
+
+</div>
+
+</body>
+</html>

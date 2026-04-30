@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  text-align: center;
+  background: #f6f8fc;
+  color: #2f3542;
+}
+
+/* ===== COMMON ===== */
+.container {
+  width: 85%;
+  margin: auto;
+  border-radius: 12px;
+}
+
+.wrapper {
+  width: 85%;
+  margin: auto;
+}
+
+/* ===== HOME PAGE ===== */
+.home-page {
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.home-container {
+  width: 70%;
+  margin: 50px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* FIXED LOGO */
+.home-page .logo-image {
+  width: 110px;
+  display: block;
+  margin: auto;
+}
+
+.home-page .university {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* buttons */
+.home-page .buttons {
+  display: flex;
+}
+
+.home-page .buttons a {
+  flex: 1;
+  padding: 12px;
+  background: #eef3ff;
+  text-decoration: none;
+  color: #de8e8e;
+}
+
+/* ===== ALA GLOBAL ===== */
+.ala-page {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* HEADER CARD */
+.top-card {
+  background: #de8080;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.mini-tag {
+  font-size: 12px;
+  color: #7a8896;
+}
+
+.desc {
+  font-size: 14px;
+}
+
+/* PANELS */
+.dual-box {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  flex: 1;
+  background: #dc7e7e;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.single-panel {
+  background: #dd7a7a;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* INPUTS */
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #dcdde1;
+  background: #f9fbfd;
+  margin-bottom: 12px;
+}
+
+/* BUTTON */
+button {
+  background:#e9c319fc;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e9c319fc;
+}
+
+/* OUTPUT */
+.output {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.success {
+  background: #6e8f28;
+}
+
+.error {
+  background: #edcd5796;
+}
+
+.info {
+  background: #da0a0ad9;
+}
+
+/* CODE BOX */
+pre {
+  background: #eef3f9;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* NAV */
+.nav {
+  margin-top: 20px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #d43a3a;
+}
+
+/* ===== ALA-1 ===== */
+.alt-ala1 {
+  background: #f7f9fc;
+}
+
+/* ===== ALA-2 ===== */
+.alt-ala2 {
+  background: #f6f9ff;
+}
+
+.metric-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.metric-card {
+  flex: 1;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* ===== ALA-3 ===== */
+.alt-ala3 {
+  background: #f5f8ff;
+}

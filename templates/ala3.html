@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <title>Secure MAC System - ALA 3</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body class="ala-page alt-ala3">
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="top-card">
+    <h2>Message Authentication using HMAC</h2>
+    <p class="mini-tag">Cryptography Lab Activity - 3</p>
+    <p class="desc">
+      This module simulates secure communication where sender and receiver validate message integrity using a shared key.
+    </p>
+  </div>
+
+  <!-- FORM SECTION -->
+  <div class="dual-box">
+
+    <!-- LEFT: SENDER -->
+    <form method="POST" class="panel">
+      <input type="hidden" name="action" value="send" />
+
+      <h3>Sender Panel</h3>
+
+      <label>Enter Message</label>
+      <textarea name="sender_message" required placeholder="Type message...">{{ sender_form.message }}</textarea>
+
+      <label>Secret Key</label>
+      <input type="text" name="sender_key" required placeholder="Enter secret key" value="{{ sender_form.key }}" />
+
+      <input type="hidden" name="receiver_message" value="{{ receiver_form.message }}" />
+      <input type="hidden" name="receiver_key" value="{{ receiver_form.key }}" />
+      <input type="hidden" name="receiver_mac" value="{{ receiver_form.mac }}" />
+
+      <button type="submit">Generate HMAC</button>
+    </form>
+
+    <!-- RIGHT: RECEIVER -->
+    <form method="POST" class="panel">
+      <input type="hidden" name="action" value="verify" />
+
+      <h3>Receiver Panel</h3>
+
+      <label>Received Message</label>
+      <textarea name="receiver_message" required placeholder="Paste message...">{{ receiver_form.message }}</textarea>
+
+      <label>Secret Key</label>
+      <input type="text" name="receiver_key" required value="{{ receiver_form.key }}" />
+
+      <label>Received MAC</label>
+      <input type="text" name="receiver_mac" required placeholder="Paste MAC value" value="{{ receiver_form.mac }}" />
+
+      <input type="hidden" name="sender_message" value="{{ sender_form.message }}" />
+      <input type="hidden" name="sender_key" value="{{ sender_form.key }}" />
+
+      <button type="submit">Verify MAC</button>
+    </form>
+
+  </div>
+
+  <!-- OUTPUT: SENDER -->
+  {% if sender_result %}
+  <div class="output success">
+    <h3>Sender Output</h3>
+
+    <p><b>Message:</b></p>
+    <pre>{{ sender_result.message }}</pre>
+
+    <p><b>Generated MAC:</b></p>
+    <pre>{{ sender_result.mac }}</pre>
+  </div>
+  {% endif %}
+
+  <!-- ERROR -->
+  {% if receiver_error %}
+  <div class="output error">
+    <h3>Error Occurred</h3>
+    <p>{{ receiver_error }}</p>
+  </div>
+  {% endif %}
+
+  <!-- OUTPUT: RECEIVER -->
+  {% if receiver_result %}
+  <div class="output {{ 'success' if receiver_result.verified else 'error' }}">
+    <h3>Verification Result</h3>
+
+    <p>
+      Status:
+      <b>
+        {{ 'Valid MAC ✔' if receiver_result.verified else 'Invalid MAC ✖' }}
+      </b>
+    </p>
+
+    <p><b>Received MAC:</b></p>
+    <pre>{{ receiver_result.received_mac }}</pre>
+
+    <p><b>Calculated MAC:</b></p>
+    <pre>{{ receiver_result.expected_mac }}</pre>
+
+    <p><b>Integrity:</b> {{ receiver_result.integrity_status }}</p>
+    <p><b>Authentication:</b> {{ receiver_result.auth_status }}</p>
+  </div>
+  {% endif %}
+
+  <!-- NAV -->
+  <div class="nav">
+    <a href="/">← Go to Dashboard</a>
+  </div>
+
+</div>
+
+</body>
+</html>
